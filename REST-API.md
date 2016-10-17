@@ -19,7 +19,7 @@ You should specify three things in each filter:
 
 The three elements are separated with colons, so a single filter should be like:
 ```shell
-/chosen-endpoint/argument_1?filters=Mutation.sources:in:1KGenomes
+/an-endpoint/arg_1?filters=Mutation.sources:in:1KGenomes
 ```
 
 ### Multiple filters
@@ -27,14 +27,29 @@ The three elements are separated with colons, so a single filter should be like:
 Combining filters means that both filters should be satisfied for given entity ("and" joining).
 
 ```shell
-/chosen-endpoint/argument_1?filters=Mutation.sources:in:1KGenomes;Mutation.populations_1KG:is:East Asian,African;
+/an-endpoint/arg_1?filters=Mutation.sources:in:1KGenomes;Mutation.populations_1KG:in:African
 ```
 
-As shown above, combining multiple values is also possible, with `,` (comma).
+### Multiple values
+
+You can add more than one value (separated with commas) if it is sensible for given comparator. For example you can write:
+
+```shell
+/an-endpoint/arg_1?filters=Mutation.sources:in:1KGenomes;Mutation.populations_1KG:in:East Asian,African
+```
 
 ### Comparators
 
-TBD
+There is a number of comparators available. Often filters restrict use of comparators to specified subset which are called "allowed comparators". It's often the case for values or targets that are list-based - then only operators like 'in' or 'ni' are sensible.
+
+Following comparators might be used:
+* `ge`: is x greater or equal to y?
+* `le`: is x lower or equal to y?
+* `gt`: is x greater then y?
+* `lt`: is x lower then y?
+* `eq`: is x equal to y?
+* `in`: does x contain y?
+* `ni`: does y contain x?
 
 ## GET Endpoints
 
