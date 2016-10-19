@@ -13,6 +13,7 @@ You can specify one or more filters by appending 'filters' query string to any o
 
 ### A single filter
 You should specify three things in each filter:
+
 1. A target (an accessor; which property from which model should be taken into account)
 2. A comparator (how should the value of specified target be compared to the value specified by you)
 3. A value (which values of target you want to include/exclude, use to compare)
