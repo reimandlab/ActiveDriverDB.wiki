@@ -15,7 +15,7 @@ You can specify one or more filters by appending 'filters' query string to any o
 You should specify three things in each filter:
 
 1. A target (an accessor; which property from which model should be taken into account)
-2. A comparator (how should the value of specified target be compared to the value specified by you)
+2. A comparator (how the value of given target should be compared to the value that you will specify)
 3. A value (which values of target you want to include/exclude, use to compare)
 
 The three elements are separated with colons, so a single filter should be like:
@@ -26,6 +26,8 @@ The three elements are separated with colons, so a single filter should be like:
 ### Multiple filters
 
 Combining filters means that both filters should be satisfied for given entity ("and" joining).
+
+To combine filters, separate them with semicolons:
 
 ```shell
 /an-endpoint/arg_1?filters=Mutation.sources:in:1KGenomes;Mutation.populations_1KG:in:African
@@ -46,8 +48,8 @@ There is a number of comparators available. Often filters restrict use of compar
 Following comparators might be used:
 * `ge`: is x greater or equal to y?
 * `le`: is x lower or equal to y?
-* `gt`: is x greater then y?
-* `lt`: is x lower then y?
+* `gt`: is x greater than y?
+* `lt`: is x lower than y?
 * `eq`: is x equal to y?
 * `in`: does x contain y?
 * `ni`: does y contain x?
