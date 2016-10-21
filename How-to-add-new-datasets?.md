@@ -112,6 +112,8 @@ class ExomeSequencingMutation(PopulationMutation, BioModel):
         }
 ```
 
+Please, notice that there are no explicit definition of `summary` or `get_value` - the default definitions from abstract class `PopulationMutation` are used (both return MAF). Neither MAF is defined explicitly - it has been inherited too.
+
 ### Register/classify your model
 
 In `Mutation` model add a column with binding to your mutation details like the following:
@@ -135,6 +137,21 @@ source_fields = OrderedDict(
 ```
 
 The order matters - the datasets will be displayed in order in user interface.
+
+#### Advanced usage
+
+It is possible to use one-to-many relationship when registering models; this strategy is used e.g. for cancer mutations. It requires defining an additional manager class, which aggregates corresponding entries and exposes the same API (`to_json`, `summary`, `get_value`). Then registration code is:
+
+```python
+    meta_cancer = mutation_details_relationship(
+        'CancerMutation',
+        use_list=True,
+        collection_class=CancerMetaManager
+    ) 
+```
+
+To learn more, check out `CancerMetaManager` source.
+
 
 ## Create an import script
 
