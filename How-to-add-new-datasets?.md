@@ -1,26 +1,116 @@
 # Adding new mutations' dataset
 
 ## Add source (data) files
-It's optional to move your files with original data to `website/data/` directory but is highly recommended, since it will allow to keep all data in one place and nicely organised. For mutations the best place is `website/data/mutations/` subdirectory.
+It's highly recommended to move all new data files to `website/data/` directory, since it will allow to keep everything in one place and nicely organised. For mutations the best place is `website/data/mutations/` subdirectory.
 
 ## Create database schema (models) for your dataset
 
-A model in SQLALchemy is a special class which is used to describe database table in database-agnostic way and map entries into instances of this class at runtime. You should familiarize yourself with the concept before continuing; some good-to-start resources are:
+A model in SQLALchemy is a special class which is used to describe an SQL table in database-agnostic way; it maps entries into instances of this class at runtime. You should familiarize yourself with the concept before continuing; some good-to-start resources are:
 * http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#declare-a-mapping
 * http://flask-sqlalchemy.pocoo.org/2.1/models/
 
-### Adding model
-You should add your model to [`website/models.py`](https://github.com/reimandlab/Visualisation-Framework-for-Genome-Mutations/tree/master/website/models.py) file. You can use just one or more models, as long as you will provide appropriate scripts to handle them (described in the next step). By convention we define only dataset-specific metadata in those models (mutation position, reference and alternative alleles are stored in separate, common table). The main one should inherit from mutations should inherit from following classes: `MutationDetails` and `BioModel`. These classes define all necessary and common columns, binds and abstract methods.
+### Adding models
 
-### Defining your data
-
-TBD
+You should add your model to [`website/models.py`](https://github.com/reimandlab/Visualisation-Framework-for-Genome-Mutations/tree/master/website/models.py) file. You can use just one or more models, as long as you will provide appropriate scripts to handle them (described in the next step). By convention we define only dataset-specific metadata in those models (mutation position, reference and alternative alleles are stored in separate, common table). The main model should inherit from following classes: `MutationDetails` and `BioModel`. These classes define all necessary and common columns, binds and abstract methods.
 
 ### Adding basic API
 
 Your model is required to implement following methods:
-* `get_value` - which should return number representing value to be used in needleplot
-* `to_json` - which should return JSON representation of the mutation
+* `get_value` - which should return a number to be used in needleplot
+* `to_json` - which should return JSON serializable representation of the mutation
+
+and one property:
+* `summary` - which should return short JSON serializable summary of the mutation 
+
+### Defining your models
+
+A good example (although complicated) would be a model for inherited mutations:
+```python
+class InheritedMutation(MutationDetails, BioModel):
+    """Metadata for inherited diseased mutations from ClinVar from NCBI
+
+    Columns description come from source VCF file headers.
+    """
+
+    # RS: dbSNP ID (i.e. rs number)
+    db_snp_id = db.Column(db.Integer)
+
+    # MUT: Is mutation (journal citation, explicit fact):
+    # a low frequency variation that is cited
+    # in journal and other reputable sources
+    is_low_freq_variation = db.Column(db.Boolean)
+
+    # VLD: This bit is set if the variant has 2+ minor allele
+    # count based on frequency or genotype data
+    is_validated = db.Column(db.Boolean)
+
+    # PMC: Links exist to PubMed Central article
+    is_in_pubmed_central = db.Column(db.Boolean)
+
+    clin_data = db.relationship(
+        'ClinicalData',
+        primaryjoin='foreign(InheritedMutation.id)==ClinicalData.inherited_id',
+        uselist=True
+    )
+
+    def informative_clin_data(self):
+        return [
+            entry for entry in self.clin_data
+            if entry.disease_name not in (None, 'not provided')
+        ]
+
+    def get_value(self, filter=lambda x: x):
+        return len(filter(self.informative_clin_data))
+
+    def to_json(self, filter=lambda x: x):
+        return {
+            'dbSNP id': 'rs' + str(self.db_snp_id),
+            'Is validated': bool(self.is_validated),
+            'Is low frequency variation': bool(self.is_low_freq_variation),
+            'Is in PubMed Central': bool(self.is_in_pubmed_central),
+            'Clinical': [
+                d.to_json()
+                for d in self.informative_clin_data
+            ]
+        }
+
+    @property
+    def summary(self):
+        return [
+            d.disease_name
+            for d in self.informative_clin_data
+        ]
+```
+
+#### Models for population mutation's details
+
+There is an abstract class for `PopulationMutation` available. It encourages you to define names/descriptions of populations used in your dataset (as a mapping: Python's "dictionary"). It also defines MAF column, which might be used as a default value. If used,`PopulationMutation` supersedes `MutationDetails`.
+
+```python
+class ExomeSequencingMutation(PopulationMutation, BioModel):
+    """Metadata for ESP 6500 mutation
+
+    MAF:
+        EA - european american
+        AA - african american
+    """
+    populations = OrderedDict(
+        (
+            ('maf_ea', 'European American'),
+            ('maf_aa', 'African American')
+        )
+    )
+
+    maf_ea = db.Column(db.Float)
+    maf_aa = db.Column(db.Float)
+
+    def to_json(self, filter=lambda x: x):
+        return {
+            'MAF': self.maf_all,
+            'MAF EA': self.maf_ea,
+            'MAF AA': self.maf_aa,
+        }
+```
 
 ### Register/classify your model
 
