@@ -36,7 +36,7 @@ print(len(sites))
 ```
 The result is 324, so there are 324 acetylation sites with at least one kinase associated.
 
-What's important, you can check the actual SQL query before executing it. Just do not type `.all()` (or similar) and print the result. Moreover, you can write plain SQL queries using special sqlalchemy functions. It can be done either by [textual queries](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#using-textual-sql) or by telling an engine to [execute SQL](http://docs.sqlalchemy.org/en/latest/core/connections.html#basic-usage) statements.
+What's important, you can check the actual SQL query before executing it. Just do not type `.all()` (or similar) and print the result. Moreover, you can write plain SQL queries using special sqlalchemy functions. It can be done either with [textual queries](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#using-textual-sql) or by telling an engine to [execute SQL](http://docs.sqlalchemy.org/en/latest/core/connections.html#basic-usage) statements.
 
 ### Post-processing
 
