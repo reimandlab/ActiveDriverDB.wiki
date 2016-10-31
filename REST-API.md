@@ -58,26 +58,48 @@ Following comparators might be used:
 
 ### Protein-specific
 
+Mutations returned by following endpoints are _known_ that is they are in one of ours datasets. By default you will get results (or 404 if nothing was found) for 'Cancer' (TCGA) dataset. To change dataset, use filters. If you are getting empty response (404 or '[]'), then given mutation is not in the active dataset.
+
 #### Single mutation
 
 Required attributes:
 * refseq: NM_000123
-* mutation_identified: A12R
+* mutation_position: 77
+* mutated_residue: L (alternative) amino acid
 
-TBD
+Syntax:
 
-#### All mutations in gene
+```shell
+/protein/known_mutation/<refseq>/<mutation_position>/<mutated_residue>
+```
+
+Example:
+
+```shell
+https://rl-db.oicr.on.ca/protein/known_mutation/NM_000546/77/L
+```
+
+#### All known mutations in given isoform sequence
 
 Required attributes:
 * refseq: NM_000123
+
+Syntax:
+
 ```shell
-https://rl-db.oicr.on.ca/protein/mutations/NM_000123
+/protein/known_mutations/<refseq>
+```
+
+Example:
+
+```shell
+https://rl-db.oicr.on.ca/protein/known_mutations/NM_000123
 ```
 
 Example:
 Get all mutations in gene `NM_000123` and from dataset `ESP6500`
 ```shell
-https://rl-db.oicr.on.ca/protein/mutations/NM_000123?filters=Mutation.sources:in:ESP6500
+https://rl-db.oicr.on.ca/protein/known_mutations/NM_000123?filters=Mutation.sources:in:ESP6500
 ```
 
 ### Network
@@ -91,12 +113,20 @@ TBD
 Required attributes:
 * chromosome: chr1
 * position: 123456
+* major_allele: A
 * minor_allele: T
 
-Optional attributes:
-* major_allele: A (specifying verifies correctness)  
+Syntax:
 
-TBD
+```shell
+/chromosome/mutation/<chromosome>/<position>/<major_allele>/<minor_allele>
+```
+
+Example:
+
+```shell
+https://rl-db.oicr.on.ca/chromosome/mutation/chr12/57490358/C/A
+```
 
 #### All mutations in range of DNA coordinates
 
@@ -106,3 +136,12 @@ Required attributes:
 * end: 223456
 
 TBD
+
+## Troubleshooting
+
+If you got following message:
+```
+This site can’t be reached
+rl-db.oicr.on.ca refused to connect.
+```
+check if your URL starts with `https://`, not `http://`
