@@ -70,13 +70,14 @@ Required attributes:
 Syntax:
 
 ```shell
-/protein/known_mutation/<refseq>/<mutation_position>/<mutated_residue>
+/protein/mutation/<refseq>/<mutation_position>/<mutated_residue>
 ```
 
 Example:
 
 ```shell
-https://rl-db.oicr.on.ca/protein/known_mutation/NM_000546/77/L
+https://rl-db.oicr.on.ca/protein/mutation/NM_000546/76/L
+https://rl-db.oicr.on.ca/protein/mutation/NM_000546/77/L
 ```
 
 #### All known mutations in given isoform sequence
