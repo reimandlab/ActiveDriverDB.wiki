@@ -15,12 +15,19 @@ Afterwards just type `ipython3` and you are ready to go.
 
 ### Initialization, getting models
 
-To start up, you have to import `app` from `app` module. This has a side effect of initializing all necessary bindings and connecting to appropriate database. When done, import models you want to work with. If not decided yet, you can use Python's syntax: `from models import *` to import everything.
+To start up, you have to import `create_app` factory from `app` module and create `app` instance to initialize all necessary bindings and connecting to appropriate database. You can turn off statistics as this module won't be needed and takes some time to calculate/load.
 
 ```python
-from app import app
+from app import create_app
+app = create_app(config_override={'LOAD_STATS': False})
+```
+
+When done, import models you want to work with. If not decided yet, you can use Python's syntax: `from models import *` to import everything.
+
+```python
 from models import Site
 ```
+
 ## Making queries & getting the data
 Now we can run a query, using sqlalchemy [querying system](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#querying):
 ```python
