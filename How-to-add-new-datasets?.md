@@ -11,7 +11,7 @@ A model in SQLALchemy is a special class which is used to describe an SQL table 
 
 ### Adding models
 
-You should add your model to [`website/models.py`](https://github.com/reimandlab/Visualisation-Framework-for-Genome-Mutations/tree/master/website/models.py) file. You can use just one or more models, as long as you will provide appropriate scripts to handle them (described in the next step). By convention we define only dataset-specific metadata in those models (mutation position, reference and alternative alleles are stored in separate, common table). The main model should inherit from following classes: `MutationDetails` and `BioModel`. These classes define all necessary and common columns, binds and abstract methods.
+You should add your model to [`website/models/bio.py`](https://github.com/reimandlab/Visualisation-Framework-for-Genome-Mutations/tree/master/website/models/bio.py) file. You can use just one or more models, as long as you will provide appropriate scripts to handle them (described in the next step). By convention we define only dataset-specific metadata in those models (mutation position, reference and alternative alleles are stored in separate, common table). The main model should inherit from following classes: `MutationDetails` and `BioModel`. These classes define all necessary and common columns, binds and abstract methods.
 
 ### Adding basic API
 
