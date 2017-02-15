@@ -155,7 +155,7 @@ To learn more, check out `CancerMetaManager` source.
 
 ## Create an import script
 
-The import scripts for mutations should be placed in [`website/mutation_import/`](https://github.com/reimandlab/Visualisation-Framework-for-Genome-Mutations/tree/master/website/mutation_import) directory. All scripts placed here will be automatically scanned and added to lists of sources by `db_create.py` script.
+The import scripts for mutations should be placed in [`website/mutation_import/`](https://github.com/reimandlab/Visualisation-Framework-for-Genome-Mutations/tree/master/website/mutation_import) directory. All scripts placed here will be automatically scanned and added to lists of sources by `manage.py` script.
 
 The name of the script is meaningful - it defines codename for given source. For example, dataset defined in in `esp6500.py` file will be identified as `esp6500` for in-program usage.
 
@@ -168,11 +168,11 @@ TBD
 To import mutations from `esp6500` just run:
 
 ```bash
-python3 db_create.py --load_mutations --mutation_sources esp6500
+./manage.py load mutations --source esp6500
 ```
 
 You can also trigger removal of given mutation's source by running:
 
 ```bash
-python3 db_create.py --load_mutations --mutation_sources esp6500
+manage.py remove mutations --source esp6500
 ```
