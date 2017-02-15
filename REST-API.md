@@ -76,8 +76,8 @@ Syntax:
 Example:
 
 ```shell
-https://rl-db.oicr.on.ca/protein/mutation/NM_000546/76/L
-https://rl-db.oicr.on.ca/protein/mutation/NM_000546/77/L
+https://activedriverdb.org/protein/mutation/NM_000546/76/L
+https://activedriverdb.org/protein/mutation/NM_000546/77/L
 ```
 
 #### All known mutations in given isoform sequence
@@ -94,13 +94,13 @@ Syntax:
 Example:
 
 ```shell
-https://rl-db.oicr.on.ca/protein/known_mutations/NM_000123
+https://activedriverdb.org/protein/known_mutations/NM_000123
 ```
 
 Example:
 Get all mutations in gene `NM_000123` and from dataset `ESP6500`
 ```shell
-https://rl-db.oicr.on.ca/protein/known_mutations/NM_000123?filters=Mutation.sources:in:ESP6500
+https://activedriverdb.org/protein/known_mutations/NM_000123?filters=Mutation.sources:in:ESP6500
 ```
 
 ### Network
@@ -126,7 +126,7 @@ Syntax:
 Example:
 
 ```shell
-https://rl-db.oicr.on.ca/chromosome/mutation/chr12/57490358/C/A
+https://activedriverdb.org/chromosome/mutation/chr12/57490358/C/A
 ```
 
 #### All mutations in range of DNA coordinates
@@ -143,6 +143,6 @@ TBD
 If you got following message:
 ```
 This site can’t be reached
-rl-db.oicr.on.ca refused to connect.
+activedriverdb.org refused to connect.
 ```
 check if your URL starts with `https://`, not `http://`
