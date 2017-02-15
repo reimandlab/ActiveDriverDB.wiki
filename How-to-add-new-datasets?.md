@@ -163,6 +163,15 @@ The name of the script is meaningful - it defines codename for given source. For
 
 TBD
 
+## Migrations
+
+After adding/removing columns you can use automigration to apply the changes to your database. This is quite simple tool and does not handle columns with constraints like foreign keys well (manual innervation is needed in such cases) but does the job most of the time. Before removal of any columns you will be asked for confirmation.
+
+```bash
+./manage.py migrate
+```
+
+
 ## Run import script
 
 To import mutations from `esp6500` just run:
@@ -174,5 +183,5 @@ To import mutations from `esp6500` just run:
 You can also trigger removal of given mutation's source by running:
 
 ```bash
-manage.py remove mutations --source esp6500
+./manage.py remove mutations --source esp6500
 ```
