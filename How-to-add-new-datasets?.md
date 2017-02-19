@@ -155,13 +155,76 @@ To learn more, check out `CancerMetaManager` source.
 
 ## Create an import script
 
-The import scripts for mutations should be placed in [`website/mutation_import/`](https://github.com/reimandlab/Visualisation-Framework-for-Genome-Mutations/tree/master/website/mutation_import) directory. All scripts placed here will be automatically scanned and added to lists of sources by `manage.py` script.
+The import scripts for mutations should be placed in [`website/imports/mutations`](https://github.com/reimandlab/Visualisation-Framework-for-Genome-Mutations/tree/master/website/imports/mutations) directory. All scripts placed here will be automatically scanned and added to lists of sources by `manage.py` script.
 
 The name of the script is meaningful - it defines codename for given source. For example, dataset defined in in `esp6500.py` file will be identified as `esp6500` for in-program usage.
 
-### Define import function
+### Subclass `MutationImporter` and define required functions 
 
-TBD
+`MutationImporter` will handle most of the job for you; to make use of this abstract class there are few requirements. To begin with:
+
+1. descendant class has to be named `Importer`,
+2. you have to define class variable `model` referring to the main `MutationDetails` model you have created earlier, 
+3. you have to define `parse(path)` method which will collect/parse and return all data to be inserted into database,
+4. also the default path to your data should be specified in `default_path` class variable,
+5. you have to specify `insert_details(your_data_parsed_earlier)` method which will insert new data into database.
+
+Here you can see an example `esp6500.py` file:
+
+```python
+from models import ExomeSequencingMutation
+from imports.mutations import MutationImporter
+from helpers.parsers import parse_tsv_file
+from helpers.parsers import gzip_open_text
+
+
+class Importer(MutationImporter):
+
+    model = ExomeSequencingMutation
+    default_path = 'data/mutations/ESP6500_muts_annotated.txt.gz'
+    header = [
+        'Chr', 'Start', 'End', 'Ref', 'Alt', 'Func.refGene', 'Gene.refGene',
+        'GeneDetail.refGene', 'ExonicFunc.refGene', 'AAChange.refGene', 'V11',
+        'V12', 'V13', 'V14', 'V15', 'V16', 'V17', 'V18', 'V19', 'V20', 'V21'
+    ]
+    insert_keys = ('maf_ea', 'maf_aa', 'maf_all', 'mutation_id')
+
+    def parse(self, path):
+        esp_mutations = []
+
+        def esp_parser(line):
+
+            metadata = line[20].split(';')
+
+            # not flexible way to select MAF from metadata, but quite quick
+            assert metadata[4].startswith('MAF=')
+
+            maf_ea, maf_aa, maf_all = map(float, metadata[4][4:].split(','))
+
+            for mutation_id in self.preparse_mutations(line):
+
+                esp_mutations.append(
+                    (
+                        maf_ea,
+                        maf_aa,
+                        maf_all,
+                        mutation_id
+                    )
+                )
+
+        parse_tsv_file(
+            path, esp_parser,
+            self.header,
+            file_opener=gzip_open_text
+        )
+
+        return esp_mutations
+
+    def insert_details(self, esp_mutations):
+        self.insert_list(esp_mutations)
+```
+
+To insert the data `insert_list` method was used; it is implemented in `MutationImporter` and requires `insert_keys` to be defined.
 
 ## Migrations
 
