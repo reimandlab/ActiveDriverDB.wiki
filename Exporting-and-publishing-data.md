@@ -38,7 +38,7 @@ When the process is finished you will see a message with location of the output 
 
 ## Publishing the data
 
-First move the file to a dictionary which is hosted publicly:
+First move the file to a directory which is hosted publicly:
 
 ```bash
 mkdir -p static/exported
