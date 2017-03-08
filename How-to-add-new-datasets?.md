@@ -19,7 +19,8 @@ Your model is required to implement following methods:
 * `get_value` - which should return a number to be used in needleplot
 * `to_json` - which should return JSON serializable representation of the mutation
 
-and one property:
+and two properties:
+* `name` - the "display name" (a name that will be visible to the users) 
 * `summary` - which should return short JSON serializable summary of the mutation 
 
 ### Defining your models
@@ -31,6 +32,7 @@ class InheritedMutation(MutationDetails, BioModel):
 
     Columns description come from source VCF file headers.
     """
+    name = 'ClinVar'
 
     # RS: dbSNP ID (i.e. rs number)
     db_snp_id = db.Column(db.Integer)
@@ -94,6 +96,8 @@ class ExomeSequencingMutation(PopulationMutation, BioModel):
         EA - european american
         AA - african american
     """
+    name = 'ESP6500'
+
     populations = OrderedDict(
         (
             ('maf_ea', 'European American'),
@@ -122,17 +126,16 @@ meta_somename = mutation_details_relationship('ExomeSequencingMutation')
 ```
 You can choose the name of the column, its better to stick to the 'meta_somename' convention though. As the only argument for `mutation_details_relationship` function use the name of your main (or only) model.
 
-Now, specify that this models should be used as a mutation source and define its "display name" (a name that will be visible to the users). In `Mutation` model, in `source_fields` ordered dictionary add a tuple with your new dataset, like demonstrated below:
+Now, specify that this models should be used as a mutation source and define its "display name" . In `Mutation` model, in `source_fields_names` tuple add a string  with your new dataset, like demonstrated below:
 
 ```python
-source_fields = OrderedDict(
-    (
-        ('TCGA', 'meta_cancer'),
-        ('ClinVar', 'meta_inherited'),
-        ('ESP6500', 'meta_ESP6500'),
-        ('1KGenomes', 'meta_1KG'),
-        ('Display name of your dataset', 'meta_somename'),
-    )
+source_field_names = (
+    'meta_cancer',
+    'meta_inherited',
+    'meta_ESP6500',
+    'meta_1KG',
+    'meta_user', # this one is a special case, not displayed but linking user uploaded datasets
+    'meta_somename' # this is your new dataset
 )
 ```
 
