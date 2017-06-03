@@ -20,7 +20,8 @@ Your model is required to implement following methods:
 * `to_json` - which should return JSON serializable representation of the mutation
 
 and two properties:
-* `name` - the "display name" (a name that will be visible to the users) 
+* `name` - internal name which once defined has to remain unchanged; cannot contain spaces or special characters
+* `display_name` - the "display name" (a name that will be visible to the users), spaces are allowed
 * `summary` - which should return short JSON serializable summary of the mutation 
 
 ### Defining your models
@@ -33,6 +34,7 @@ class InheritedMutation(MutationDetails, BioModel):
     Columns description come from source VCF file headers.
     """
     name = 'ClinVar'
+    display_name = 'Clinical (ClinVar)'
 
     # RS: dbSNP ID (i.e. rs number)
     db_snp_id = db.Column(db.Integer)
@@ -97,6 +99,7 @@ class ExomeSequencingMutation(PopulationMutation, BioModel):
         AA - african american
     """
     name = 'ESP6500'
+    display_name = 'Population (ESP6500) 
 
     populations = OrderedDict(
         (
@@ -120,40 +123,40 @@ Please, notice that there are no explicit definition of `summary` or `get_value`
 
 ### Register/classify your model
 
-In `Mutation` model add a column with binding to your mutation details like the following:
-```python
-meta_somename = mutation_details_relationship('ExomeSequencingMutation')
-```
-You can choose the name of the column, its better to stick to the 'meta_somename' convention though. As the only argument for `mutation_details_relationship` function use the name of your main (or only) model.
-
-Now, specify that this models should be used as a mutation source and define its "display name" . In `Mutation` model, in `source_fields_names` tuple add a string  with your new dataset, like demonstrated below:
+In `Mutation` model add your mutation details model like this:
 
 ```python
-source_field_names = (
-    'meta_cancer',
-    'meta_inherited',
-    'meta_ESP6500',
-    'meta_1KG',
-    'meta_user', # this one is a special case, not displayed but linking user uploaded datasets
-    'meta_somename' # this is your new dataset
-)
+class Mutation:
+
+    # ... some other code ...
+
+    # order matters (widget's labels will show up in this order)
+    source_specific_data = [
+        MC3Mutation,
+        InheritedMutation,
+        ExomeSequencingMutation,
+        The1000GenomesMutation,
+        YourCustomDatasetMutation, # newly added dataset
+        UserUploadedMutation,
+        MIMPMutation
+    ]
 ```
 
 The order matters - the datasets will be displayed in order in user interface.
 
 #### Advanced usage
 
-It is possible to use one-to-many relationship when registering models; this strategy is used e.g. for cancer mutations. It requires defining an additional manager class, which aggregates corresponding entries and exposes the same API (`to_json`, `summary`, `get_value`). Then registration code is:
+It is possible to use one-to-many relationship when registering models; this strategy is used e.g. for cancer mutations. It requires defining an additional manager class, which aggregates corresponding entries and exposes the same API (`to_json`, `summary`, `get_value`).
 
 ```python
-    meta_cancer = mutation_details_relationship(
-        'CancerMutation',
-        use_list=True,
-        collection_class=CancerMetaManager
-    ) 
+class MC3Mutation(BioModel):
+    name = 'MC3'
+    display_name = 'Cancer (TCGA PanCancerAtlas)'
+    details_manager = create_cancer_meta_manager('MC3')
+    # ... some other code ...
 ```
 
-To learn more, check out `CancerMetaManager` source.
+To learn more, check out `create_cancer_meta_manager` source.
 
 
 ## Create an import script
