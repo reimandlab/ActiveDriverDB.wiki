@@ -3,6 +3,8 @@
 ## Add source (data) files
 It's highly recommended to move all new data files to `website/data/` directory, since it will allow to keep everything in one place and nicely organised. For mutations the best place is `website/data/mutations/` subdirectory.
 
+It would be best to keep all data download scripts in `website/data/download.sh`.
+
 ## Create database schema (models) for your dataset
 
 A model in SQLALchemy is a special class which is used to describe an SQL table in database-agnostic way; it maps entries into instances of this class at runtime. You should familiarize yourself with the concept before continuing; some good-to-start resources are:
@@ -253,4 +255,19 @@ You can also trigger removal of given mutation's source by running:
 
 ```bash
 ./manage.py remove mutations --source esp6500
+```
+
+For datasets which have `update_details` declared in their importers, you can merge additional mutations to those already in the database using:
+
+```bash
+./manage.py update mutations --source mc3
+```
+
+The above command will make importer iterate over the same file as if it was a normal import (but we assume that this file was updated to contain additional mutations data).
+
+If there is no `update_details` available (or easy to create), you can reload all mutations using:
+
+```bash
+./manage.py remove mutations --source esp6500
+./manage.py load mutations --source esp6500
 ```
