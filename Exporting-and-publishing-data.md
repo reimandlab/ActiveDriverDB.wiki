@@ -46,3 +46,18 @@ mv exported/<name_of_exported_file> static/exported/<name_of_exported_file>
 ```
 
 Then login to the CMS and add appropriate link to "Downloads" page.
+
+## Example: publishing PTM mutations and site-specific network
+
+```bash
+./manage.py export protein_related --exporters site_specific_network_of_kinases_and_targets
+mv exported/site-specific_network_of_kinases_and_targets.tsv static/exported/
+./manage.py export protein_related --exporters mc3_muts_affecting_ptm_sites
+./manage.py export protein_related --exporters clinvar_muts_affecting_ptm_sites population_muts_affecting_ptm_sites
+mv exported/*_sites.tsv static/exported/.
+zip all.zip *_sites.tsv site-specific_network_of_kinases_and_targets.tsv 
+zip clinvar_mutations_affecting_ptm_sites.tsv.zip clinvar_mutations_affecting_ptm_sites.tsv
+zip mc3_mutations_affecting_ptm_sites.tsv.zip mc3_mutations_affecting_ptm_sites.tsv
+zip population_mutations_affecting_ptm_sites.tsv.zip population_mutations_affecting_ptm_sites.tsv
+zip site-specific_network_of_kinases_and_targets.tsv.zip site-specific_network_of_kinases_and_targets.tsv
+```
