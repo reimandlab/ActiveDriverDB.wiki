@@ -87,6 +87,15 @@ It gave us 27 proteins associated with acetylation sites:
  <Protein NM_030648 with seq of 367 aa from SETD7 gene>}
 ```
 
+### Additional statistics
+
+Some statistics are not saved to database and accessible only from `manage.py` script. Please run:
+
+```bash
+./manage.py shell -c 'results = statistics.generate_source_specific_summary_table()'
+```
+
+to calculate those statistics. Then explore results, e.g. with `print(results)`.
 
 ### (Advanced) Custom initialization
 
