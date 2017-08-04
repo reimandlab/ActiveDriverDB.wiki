@@ -1,8 +1,8 @@
 ## Making queries and debugging
 
-`ipython3` is recommended tool to perform interactive scripting on server e.g. for cherry-picking specific information. Following steps describe typical application of this tool with the framework; let's find all proteins associated with acetylation sites:
+`manage.py` script provides shell mode which is recommended tool to perform interactive scripting on server e.g. for cherry-picking specific information. The shell mode will use `ipython3` if installed. Following steps describe typical application of this tool with the framework; let's find all proteins associated with acetylation sites:
 
-### Running `ipython3`
+### Running shell mode
 
 Firstly, you should enable you virtual environment (as it is described in deployment instruction) and enter `website` directory.
 
@@ -11,18 +11,13 @@ source virtual_environment/bin/activate
 cd website
 ```
 
-Afterwards just type `ipython3` and you are ready to go.
+(Optional) if you did not install `ipython3` earlier, use: `pip3 install ipython3`.
 
-### Initialization, getting models
+Afterwards just type `./manage shell` and you are ready to go.
 
-To start up, you have to import `create_app` factory from `app` module and create `app` instance to initialize all necessary bindings and connecting to appropriate database. You can turn off statistics as this module won't be needed and takes some time to calculate/load.
+All models are accessible under models module namespace. To avoid specifying `models.` namespace prefix before each model usage you may directly import models you want to work with. If not decided yet which model you want to use, you can use Python's syntax: `from models import *` to import everything.
 
-```python
-from app import create_app
-app = create_app(config_override={'LOAD_STATS': False})
-```
-
-When done, import models you want to work with. If not decided yet, you can use Python's syntax: `from models import *` to import everything.
+Here we import `models.Site` directly:
 
 ```python
 from models import Site
@@ -91,3 +86,17 @@ It gave us 27 proteins associated with acetylation sites:
  <Protein NM_001278549 with seq of 457 aa from PDK1 gene>,
  <Protein NM_030648 with seq of 367 aa from SETD7 gene>}
 ```
+
+
+### (Advanced) Custom initialization
+
+By default an `app` instance is created for you when you enter the shell mode. If the default configuration of the created `app` does not suite your needs (e.g. you want to skip statistics loading), you may create a custom `app` instance.
+ 
+To start up, you have to import `create_app` factory from `app` module and create `app` instance to initialize all necessary bindings and connecting to appropriate database. Following example shows how to modify configuration to turn off statistics loading:
+
+```python
+from app import create_app
+app = create_app(config_override={'LOAD_STATS': False})
+```
+
+You will find all available configuration options in `config.py` file.
