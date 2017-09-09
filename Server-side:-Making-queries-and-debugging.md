@@ -109,3 +109,32 @@ app = create_app(config_override={'LOAD_STATS': False})
 ```
 
 You will find all available configuration options in `config.py` file.
+
+### Are mutation counts equal?
+
+Following test case is another example of server-side scripting for debugging purposes. It extends Statistics class in order to determine if overall mutation counts is the same as the one calculated from union of mutation datasets (minus common part as determined using inclusion-exclusion principle). This was used when solving #46 issue.
+
+```python
+from statistics import Statistics
+from models import are_details_managed
+
+
+class DetailsSensitiveStatistics(Statistics):
+    def count_mutations(self, mutation_class):
+        if are_details_managed(mutation_class):
+            return super().count_mutations(mutation_class)
+        else:
+            return self.count(mutation_class)
+
+
+# use of Statistics class may suffice, but the modified one will catch more errors
+stats = DetailsSensitiveStatistics()
+stats.calc_all()   # recalculate counts
+counts = stats.get_all()
+muts = counts['muts']
+all_muts = (
+    muts['MC3'] + muts['ClinVar'] + muts['ESP6500'] + muts['TKGenomes']
+    - stats.from_more_than_one_source()
+)
+assert muts['all_confirmed'] - all_muts == 0
+```
