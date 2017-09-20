@@ -92,7 +92,7 @@ It gave us 27 proteins associated with acetylation sites:
 Some statistics are not saved to database and accessible only from `manage.py` script. Please run:
 
 ```bash
-./manage.py shell -c 'results = statistics.generate_source_specific_summary_table()'
+./manage.py shell -c 'results = stats.generate_source_specific_summary_table()'
 ```
 
 to calculate those statistics. Then explore results, e.g. with `print(results)`.
@@ -115,7 +115,7 @@ You will find all available configuration options in `config.py` file.
 Following test case is another example of server-side scripting for debugging purposes. It extends Statistics class in order to determine if overall mutation counts is the same as the one calculated from union of mutation datasets (minus common part as determined using inclusion-exclusion principle). This was used when solving #46 issue.
 
 ```python
-from statistics import Statistics
+from stats import Statistics
 from models import are_details_managed
 
 
