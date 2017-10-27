@@ -26,12 +26,12 @@ To see what is available in `mutations` category use:
 Run following command to export mutations from TCGA dataset:
 
 ```bash
-./manage.py export mutations --source cancer
+./manage.py export mutations --source mc3
 ```
 
 You can restrict mutations to these which appear in primary isoforms only:
 ```bash
-./manage.py export mutations --source cancer --only_primary_isoforms
+./manage.py export mutations --source mc3 --only_primary_isoforms
 ```
 
 When the process is finished you will see a message with location of the output file.
