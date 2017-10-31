@@ -1,10 +1,10 @@
 ## Making queries and debugging
 
-`manage.py` script provides shell mode which is recommended tool to perform interactive scripting on server e.g. for cherry-picking specific information. The shell mode will use `ipython3` if installed. Following steps describe typical application of this tool with the framework; let's find all proteins associated with acetylation sites:
+`manage.py` script provides shell mode which is a recommended tool for interactive scripting on the server e.g. for cherry-picking specific information. The shell mode will use `ipython3` if installed. Following steps describe the typical application of this tool with the framework; let's find all proteins associated with acetylation sites:
 
 ### Running shell mode
 
-Firstly, you should enable you virtual environment (as it is described in deployment instruction) and enter `website` directory.
+Firstly, you should enable your virtual environment (as it is described in deployment instruction) and enter `website` directory.
 
 ```bash
 source virtual_environment/bin/activate
@@ -97,22 +97,33 @@ Some statistics are not saved to database and accessible only from `manage.py` s
 
 to calculate those statistics. Then explore results, e.g. with `print(results)`.
 
+One may want to use double optimized mode to speed up calculations. This mode (unfortunately) does not work with ipython and use of raw shell is needed:
+
+```bash
+python3 -OO manage.py shell --raw -c 'results = stats.generate_source_specific_summary_table()'
+```
+
 ### (Advanced) Custom initialization
 
 By default an `app` instance is created for you when you enter the shell mode. If the default configuration of the created `app` does not suite your needs (e.g. you want to skip statistics loading), you may create a custom `app` instance.
  
-To start up, you have to import `create_app` factory from `app` module and create `app` instance to initialize all necessary bindings and connecting to appropriate database. Following example shows how to modify configuration to turn off statistics loading:
+To start up, you have to import `create_app` factory from `app` module and create `app` instance to initialize all necessary bindings and connecting to the appropriate database. Following example shows how to modify  configuration to turn off statistics loading:
 
 ```python
 from app import create_app
 app = create_app(config_override={'LOAD_STATS': False})
 ```
 
+More advanced configuration override might look like this one:
+```python
+app = create_app(config_override={'BDB_MODE': 'r', 'SCHEDULER_ENABLED': False, 'USE_CELERY': False})
+```
+
 You will find all available configuration options in `config.py` file.
 
 ### Are mutation counts equal?
 
-Following test case is another example of server-side scripting for debugging purposes. It extends Statistics class in order to determine if overall mutation counts is the same as the one calculated from union of mutation datasets (minus common part as determined using inclusion-exclusion principle). This was used when solving #46 issue.
+Following test case is another example of server-side scripting for debugging purposes. It extends Statistics class in order to determine if overall mutation counts is the same as the one calculated from the union of mutation datasets (minus common part as determined using inclusion-exclusion principle). This was used when solving #46 issue.
 
 ```python
 from stats import Statistics
