@@ -26,9 +26,9 @@ from models import Site
 ## Making queries & getting the data
 Now we can run a query, using sqlalchemy [querying system](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#querying):
 ```python
-from sqlalchemy.core import and_
+from sqlalchemy import and_
 sites = Site.query.filter(
-    and_(Site.kinases.any(), Site.type.like('%acetylation%'))
+    and_(Site.kinases.any(), Site.type.contains('acetylation'))
 ).all()
 ```
 
@@ -36,7 +36,7 @@ Let's check how many sites we have:
 ```python
 print(len(sites))
 ```
-The result is 324, so there are 324 acetylation sites with at least one kinase associated.
+For example, if the result is 324, there are 324 acetylation sites with at least one kinase associated.
 
 What's important, you can check the actual SQL query before executing it. Just do not type `.all()` (or similar) and print the result. Moreover, you can write plain SQL queries using special sqlalchemy functions. It can be done either with [textual queries](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#using-textual-sql) or by telling an engine to [execute SQL](http://docs.sqlalchemy.org/en/latest/core/connections.html#basic-usage) statements.
 
