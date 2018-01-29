@@ -14,6 +14,19 @@
 ```
 4. Commit the changes.
 
+### Quickly re-import mutations
+
+If a database schema migration is needed:
+
+```
+./manage.py migrate
+```
+
+Then reimport mutations from updated source (e.g. clinvar):
+
+```
+./manage.py remove mutations -s clinvar && ./manage.py load mutations -s clinvar
+```
 
 ### Migration to a new Python3 version
 
