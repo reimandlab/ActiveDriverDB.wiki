@@ -36,7 +36,7 @@ Sites and kinases are closely related entities; while reloading all sites, it is
 
 ```bash
 ./manage.py remove protein_related --models Site Kinase KinaseGroup
-./manage.py load protein_related HPRDImporter OthersUniprotImporter GlycosylationUniprotImporter PhosphoSitePlusImporter PhosphoELMImporter kinase_classification kinase_mappings
+./manage.py load protein_related -i HPRDImporter OthersUniprotImporter GlycosylationUniprotImporter PhosphoSitePlusImporter PhosphoELMImporter kinase_classification kinase_mappings
 ```
 ## Migration to a new Python3 version
 
