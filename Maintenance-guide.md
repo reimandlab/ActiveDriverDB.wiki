@@ -1,3 +1,5 @@
+## Biological data updates
+
 ### Updating gene lists
 
 0. Use data exported [as described in here](https://github.com/reimandlab/ActiveDriverDB/wiki/Exporting-and-publishing-data#export-data) to run ActiveDriver and save `results$fdr` data frame as a tab-separated file.
@@ -36,7 +38,7 @@ Sites and kinases are closely related entities; while reloading all sites, it is
 ./manage.py remove protein_related --models Site Kinase KinaseGroup
 ./manage.py load protein_related HPRDImporter OthersUniprotImporter GlycosylationUniprotImporter PhosphoSitePlusImporter PhosphoELMImporter kinase_classification kinase_mappings
 ```
-### Migration to a new Python3 version
+## Migration to a new Python3 version
 
 Upgrading Python to a new point release will be required periodically. As the major part of the ADDB are built with Python, this is an important step.
 
