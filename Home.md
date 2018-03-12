@@ -5,4 +5,4 @@ Development-related notes will be published here, including:
 * [[REST API]] - documentation
 * [[Server-side: Making queries and debugging]]
 * [[Exporting and publishing data]]
-* [[Maintenance guide]] - backups, Python3 upgrades, importing (and updating) some the biological data
+* [[Maintenance guide]] - backups, Python3 upgrades, updating some of the biological data
