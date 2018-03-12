@@ -18,16 +18,24 @@
 
 If a database schema migration is needed:
 
-```
+```bash
 ./manage.py migrate
 ```
 
 Then reimport mutations from updated source (e.g. clinvar):
 
-```
+```bash
 ./manage.py remove mutations -s clinvar && ./manage.py load mutations -s clinvar
 ```
 
+### Full sites re-import
+
+Sites and kinases are closely related entities; while reloading all sites, it is recommended to reload kinases data too (the kinases will be imported with sites).
+
+```bash
+./manage.py remove protein_related --models Site Kinase KinaseGroup
+./manage.py load protein_related HPRDImporter OthersUniprotImporter GlycosylationUniprotImporter PhosphoSitePlusImporter PhosphoELMImporter kinase_classification kinase_mappings
+```
 ### Migration to a new Python3 version
 
 Upgrading Python to a new point release will be required periodically. As the major part of the ADDB are built with Python, this is an important step.
@@ -127,7 +135,7 @@ There are three places where persistent information is stored:
 
 Please note, that while backup of (2) and (4) is recommended on a frequent basis, backup of (1) and (3) can be performed only once after data import and repeated after every update.
 
-To backup the SQL databases use:
+#### To backup the SQL databases (1 and 2) use:
 
 ```bash
 mysqldump db_cms -u cms_user -p | gzip -c > "db_cms_dump_`date '+%Y_%m_%d__%H_%M_%S'`.gz"
@@ -138,3 +146,12 @@ Entering the commands will invoke password prompt; please note that there will b
 
 Where both username (after `-u`) and database name (after `mysqldump`) may vary, depending on your local installation.
 Please check `SQLALCHEMY_BINDS` variable to determine these.
+
+#### Backup of the file-based storage (3 and 4) can be performed with simple copy or tar/gzip:
+
+```bash
+tar cf - databases | gzip -9 > "bdb_dump_`date '+%Y_%m_%d__%H_%M_%S'`.tar.gz"
+tar cf - user_mutations | gzip -9 > "user_mutations_dump_`date '+%Y_%m_%d__%H_%M_%S'`.tar.gz"
+```
+
+Please note that user mutations backups files should be *removed* on a weekly basis.
