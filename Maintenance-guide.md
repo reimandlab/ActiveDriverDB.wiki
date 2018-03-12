@@ -115,3 +115,26 @@ Restart apache2:
 ```
 sudo /etc/init.d/apache2 restart
 ```
+
+
+## Backup
+
+There are three places where persistent information is stored:
+1. SQL database of biological entities (imported once using the import scripts, treated as immutable later) 
+2. SQL database of Content Management System (CMS) - storing editable pages, plots, user and website configuration data
+3. Two BerkleyDB key-value hash maps, by default stored in `databases` directory, albeit having customizable location with `BDB_DNA_TO_PROTEIN_PATH` and `BDB_GENE_TO_ISOFORM_PATH` variables (in `config.py` file)
+4. Additionally, separated, temporary files containing dumps of user uploaded mutations are stored in `user_mutations` directory. These files are removed after one week.
+
+Please note, that while backup of (2) and (4) is recommended on a frequent basis, backup of (1) and (3) can be performed only once after data import and repeated after every update.
+
+To backup the SQL databases use:
+
+```bash
+mysqldump db_cms -u cms_user -p | gzip -c > "db_cms_dump_`date '+%Y_%m_%d__%H_%M_%S'`.gz"
+mysqldump db_bio -u bio_user -p | gzip -c > "db_bio_dump_`date '+%Y_%m_%d__%H_%M_%S'`.gz"
+``` 
+
+Entering the commands will invoke password prompt; please note that there will be two passwords to enter - for cms_user and bio_user - which may (and ought to) be different.
+
+Where both username (after `-u`) and database name (after `mysqldump`) may vary, depending on your local installation.
+Please check `SQLALCHEMY_BINDS` variable to determine these.
