@@ -61,3 +61,10 @@ zip mc3_mutations_affecting_ptm_sites.tsv.zip mc3_mutations_affecting_ptm_sites.
 zip population_mutations_affecting_ptm_sites.tsv.zip population_mutations_affecting_ptm_sites.tsv
 zip site-specific_network_of_kinases_and_targets.tsv.zip site-specific_network_of_kinases_and_targets.tsv
 ```
+
+## PTM-mutations with genomic coordinates:
+
+```bash
+./manage.py export mutations -s clinvar mc3 esp6500 thousand_genomes -t genomic_ptm
+mv exported/mutations/genomic_ptm_* static/exported/
+```
