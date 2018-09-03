@@ -119,6 +119,12 @@ Replace path to the environment (virtual_environment -> virtual_environment_3.7)
 vim app.wsgi
 ```
 
+Or make a symbolic link to the virtual_environment instead of modifying the `app.wsgi`
+```bash
+rm virtual_environment
+ln -s virtual_environment_3.7 virtual_environment
+```
+
 If your installation was relying on repository provided apache2-wsgi mod integration, uninstall it
 ```bash
 sudo apt-get remove libapache2-mod-wsgi-py3
