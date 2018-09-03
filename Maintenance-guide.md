@@ -121,7 +121,7 @@ vim app.wsgi
 
 Or make a symbolic link to the virtual_environment instead of modifying the `app.wsgi`
 ```bash
-rm virtual_environment
+mv virtual_environment virtual_environment_3.{old_version}
 ln -s virtual_environment_3.7 virtual_environment
 ```
 
