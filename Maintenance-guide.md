@@ -56,6 +56,12 @@ sudo apt-get install libncursesw5-dev libssl-dev tk-dev libgdbm-dev libc6-dev li
 # this one is required for Python 3.7
 sudo apt-get install libffi-dev
 
+## if still using an old Jessie Debian, a backport version of openssl (1.0.2 instead of 1.0.1) will be needed for Python 3.7
+## add following line to /etc/apt/sources.list.d/sources.list:
+## deb http://ftp.debian.org/debian jessie-backports main
+## and then use install the backport:
+# sudo apt-get -t jessie-backports install openssl
+
 # download
 wget https://www.python.org/ftp/python/3.7.0/Python-3.7.0.tgz
 tar -xvf Python-3.7.0.tgz
