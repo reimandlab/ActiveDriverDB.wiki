@@ -50,14 +50,24 @@ If the newer Python3 version is not present in your distribution repositories, t
 # install sqlite3 dependencies
 sudo apt-get install sqlite3 libsqlite3-dev
 
-# download
-wget https://www.python.org/ftp/python/3.6.3/Python-3.6.3.tgz
-tar -xvf Python-3.6.3.tgz
-cd Python-3.6.3
+# install other, additional Python 3.7 dependencies
+sudo apt-get install libncursesw5-dev libssl-dev tk-dev libgdbm-dev libc6-dev libbz2-dev
 
-# optionally (recommended): --enable-optimizations
-# note: it will take much more time to build with optimizations enabled)
-./configure --enable-shared
+# this one is required for Python 3.7
+sudo apt-get install libffi-dev
+
+# download
+wget https://www.python.org/ftp/python/3.7.0/Python-3.7.0.tgz
+tar -xvf Python-3.7.0.tgz
+cd Python-3.7.0
+
+## for Python 3.6:
+# wget https://www.python.org/ftp/python/3.6.3/Python-3.6.3.tgz
+# tar -xvf Python-3.6.3.tgz
+# cd Python-3.6.3
+
+# note: it will take much more time to build with optimizations enabled
+./configure --enable-shared --enable-optimizations
 
 LDFLAGS="-R/usr/local/lib"
 make 
@@ -67,23 +77,23 @@ export LD_LIBRARY_PATH=/usr/local/lib
 
 #### Configure virtual environments and serving
 
-Replace python3 with python3.6 in optimization enabling file:
+Replace python3 with python3.7 in optimization enabling file:
 
 ```bash
-vim python3_oo_mode.sh
+vim python3_oo_mode.sh # TODO: is this really needed?
 ```
 
 Create a new virtual environment
 
 ```bash
-python3.6 -m venv virtual_environment_3.6
-cp virtual_environment/bin/activate_this.py virtual_environment_3.6/bin/activate_this.py
+python3.7 -m venv virtual_environment_3.7
+cp virtual_environment/bin/activate_this.py virtual_environment_3.7/bin/activate_this.py
 ```
 
 Install all requirements:
 
 ```bash
-source virtual_environment_3.6/bin/activate
+source virtual_environment_3.7/bin/activate
 cd ActiveDriverDB/website/
 export YES_I_HAVE_THE_RIGHT_TO_USE_THIS_BERKELEY_DB_VERSION=1
 pip install -r requirements.txt
@@ -97,7 +107,7 @@ Run tests:
 
 #### Configure serving with Apache2/WSGI
 
-Replace path to the environment (virtual_environment -> virtual_environment_3.6) in WSGI script:
+Replace path to the environment (virtual_environment -> virtual_environment_3.7) in WSGI script:
 ```bash
 vim app.wsgi
 ```
