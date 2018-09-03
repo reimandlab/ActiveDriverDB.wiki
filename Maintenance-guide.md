@@ -77,7 +77,7 @@ cd Python-3.7.0
 
 LDFLAGS="-R/usr/local/lib"
 make 
-make altinstall
+sudo make altinstall
 export LD_LIBRARY_PATH=/usr/local/lib
 ```
 
