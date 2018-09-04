@@ -128,6 +128,7 @@ ln -s virtual_environment_3.7 virtual_environment
 If your installation was relying on repository provided apache2-wsgi mod integration, uninstall it
 ```bash
 sudo apt-get remove libapache2-mod-wsgi-py3
+sudo apt-get install apache2-dev
 ```
 
 And install (and enable it) from within the environment:
