@@ -73,6 +73,7 @@ cd Python-3.7.0
 # cd Python-3.6.3
 
 # note: it will take much more time to build with optimizations enabled
+# also, for --enable-optimizations a moder gcc (8+) is needed, or otherwise the build will end with errors
 ./configure --enable-shared --enable-optimizations
 
 LDFLAGS="-R/usr/local/lib"
@@ -82,12 +83,6 @@ export LD_LIBRARY_PATH=/usr/local/lib
 ```
 
 #### Configure virtual environments and serving
-
-Replace python3 with python3.7 in optimization enabling file:
-
-```bash
-vim python3_oo_mode.sh # TODO: is this really needed?
-```
 
 Create a new virtual environment
 
@@ -105,6 +100,13 @@ export YES_I_HAVE_THE_RIGHT_TO_USE_THIS_BERKELEY_DB_VERSION=1
 pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r tests/requirements.txt
+```
+
+Patch Celery 4.2 for Python 3.7 (until 4.3 is released, see https://github.com/celery/celery/issues/4500):
+```
+wget https://github.com/ddliu/dockerfiles/raw/master/special/nc/ns/fix.sh
+# ... modify the target in the file and check it's content ...
+bash fix.sh
 ```
 
 Run tests:
@@ -150,6 +152,11 @@ Restart apache2:
 sudo /etc/init.d/apache2 restart
 ```
 
+#### Troubleshooting
+
+- When upgrading Apache2 version, see: https://httpd.apache.org/docs/trunk/upgrading.html
+- For issues with mod_wsgi see: https://modwsgi.readthedocs.io/en/develop/user-guides/debugging-techniques.html
+- If mod_wsgi does not work properly with upgraded BerkeleyDB, compile bsddb3 against the version provided in repositories instead
 
 ## Backup
 
