@@ -74,7 +74,8 @@ cd Python-3.7.0
 
 # note: it will take much more time to build with optimizations enabled
 # also, for --enable-optimizations a moder gcc (8+) is needed, or otherwise the build will end with errors
-./configure --enable-shared --enable-optimizations
+# --enable-loadable-sqlite-extensions is normally only required for tests
+./configure --enable-shared --enable-optimizations --enable-loadable-sqlite-extensions
 
 LDFLAGS="-R/usr/local/lib"
 make 
