@@ -48,7 +48,7 @@ If the newer Python3 version is not present in your distribution repositories, t
 
 ```bash
 # install sqlite3 dependencies
-sudo apt-get install sqlite3 libsqlite3-dev
+sudo apt-get install sqlite3 libsqlite3-dev sqlite3-pcre
 
 # install other, additional Python 3.7 dependencies
 sudo apt-get install libncursesw5-dev libssl-dev tk-dev libgdbm-dev libc6-dev libbz2-dev uuid uuid-dev
