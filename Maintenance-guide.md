@@ -63,22 +63,18 @@ sudo apt-get install libffi-dev
 # sudo apt-get -t jessie-backports install openssl
 
 # download
-wget https://www.python.org/ftp/python/3.7.0/Python-3.7.0.tgz
-tar -xvf Python-3.7.0.tgz
-cd Python-3.7.0
-
-## for Python 3.6:
-# wget https://www.python.org/ftp/python/3.6.3/Python-3.6.3.tgz
-# tar -xvf Python-3.6.3.tgz
-# cd Python-3.6.3
+wget https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tgz -O Python.tgz
+tar -xvf Python.tgz
+rm Python.tgz
+cd Python-3.7.3
 
 # note: it will take much more time to build with optimizations enabled
-# also, for --enable-optimizations a moder gcc (8+) is needed, or otherwise the build will end with errors
+# also, for --enable-optimizations a modern gcc (8+) is needed, or otherwise, the build will end with errors
 # --enable-loadable-sqlite-extensions is normally only required for tests
 ./configure --enable-shared --enable-optimizations --enable-loadable-sqlite-extensions
 
 LDFLAGS="-R/usr/local/lib"
-make 
+make
 sudo make altinstall
 export LD_LIBRARY_PATH=/usr/local/lib
 ```
