@@ -7,6 +7,8 @@ source virtual_environment/bin/activate
 cd website
 ```
 
+Note: the path to the virtual environment may be retrieved from `app.wsgi`.
+
 ## Choose what to export
 
 Check what is available for export. To see categories type:
@@ -23,7 +25,7 @@ To see what is available in `mutations` category use:
 
 ## Export data
 
-Run following command to export mutations from TCGA dataset:
+Run the following command to export mutations from TCGA dataset:
 
 ```bash
 ./manage.py export mutations --source mc3
@@ -34,7 +36,7 @@ You can restrict mutations to these which appear in primary isoforms only:
 ./manage.py export mutations --source mc3 --only_primary_isoforms
 ```
 
-When the process is finished you will see a message with location of the output file.
+When the process is finished you will see a message with the location of the output file.
 
 ## Publishing the data
 
@@ -45,7 +47,7 @@ mkdir -p static/exported
 mv exported/<name_of_exported_file> static/exported/<name_of_exported_file>
 ```
 
-Then login to the CMS and add appropriate link to "Downloads" page.
+Then login to the CMS and add an appropriate link to the "Downloads" page.
 
 ## Example: publishing PTM mutations and site-specific network
 
