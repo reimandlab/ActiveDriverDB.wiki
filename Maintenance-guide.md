@@ -185,3 +185,17 @@ tar cf - user_mutations | gzip -9 > "user_mutations_dump_`date '+%Y_%m_%d__%H_%M
 ```
 
 Please note that user mutations backups files should be *removed* on a weekly basis.
+
+#### Removing models when the database connection hangs:
+
+```
+./manage.py shell
+```
+
+```python
+from tqdm import tqdm
+for pathway in tqdm(Pathway.query.all()):
+   db.session.close()
+   db.session.delete(pathway)
+   db.session.commit()
+```
