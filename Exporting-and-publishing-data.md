@@ -68,5 +68,5 @@ zip site-specific_network_of_kinases_and_targets.tsv.zip site-specific_network_o
 
 ```bash
 ./manage.py export mutations -s clinvar mc3 esp6500 thousand_genomes -t genomic_ptm
-mv exported/mutations/genomic_ptm_* static/exported/
+mv exported/mutations/genomic_ptm_* static/exported/mutations/
 ```
