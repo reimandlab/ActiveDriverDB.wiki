@@ -39,9 +39,12 @@ Sites and kinases are closely related entities; while reloading all sites, it is
 ./manage.py remove protein_related --models Site SiteType SiteMotif Kinase KinaseGroup
 ./manage.py load protein_related -i kinase_mappings
 ./manage.py load protein_related -i kinase_classification
-./manage.py load protein_related -i hprd others_uniprot 'lycosylation_uniprot phospho_site_plus phospho_elm
+./manage.py load protein_related -i hprd others_uniprot glycosylation_uniprot phospho_site_plus phospho_elm
 ./manage.py load protein_related -i sites_motifs
 ./manage.py load mutations mimp
+
+./manage.py load protein_related -i calculate_interactors  # needs to be run if kinases are updated
+./manage.py load protein_related -i precompute_ptm_mutations
 ```
 ## Migration to a new Python3 version
 
