@@ -35,10 +35,13 @@ Then reimport mutations from updated source (e.g. clinvar):
 Sites and kinases are closely related entities; while reloading all sites, it is recommended to reload kinases data too (the kinases will be imported with sites).
 
 ```bash
+./manage.py remove protein_related --models MIMPMutation
 ./manage.py remove protein_related --models Site SiteType SiteMotif Kinase KinaseGroup
 ./manage.py load protein_related -i kinase_mappings
 ./manage.py load protein_related -i kinase_classification
-./manage.py load protein_related -i HPRDImporter OthersUniprotImporter GlycosylationUniprotImporter PhosphoSitePlusImporter PhosphoELMImporter sites_motifs
+./manage.py load protein_related -i hprd others_uniprot 'lycosylation_uniprot phospho_site_plus phospho_elm
+./manage.py load protein_related -i sites_motifs
+./manage.py load mutations mimp
 ```
 ## Migration to a new Python3 version
 
