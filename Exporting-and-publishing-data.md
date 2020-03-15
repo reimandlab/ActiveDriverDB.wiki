@@ -49,7 +49,15 @@ mv exported/<name_of_exported_file> static/exported/<name_of_exported_file>
 
 Then login to the CMS and add an appropriate link to the "Downloads" page.
 
-## Example: publishing PTM mutations and site-specific network
+## Publishing ActiveDriver inputs
+
+```bash
+./manage.py export protein_related -e sequences_ac disorder_ac sites_ac
+./manage.py export mutations -s clinvar mc3 esp6500 thousand_genomes --only_primary_isoforms
+./manage.py export mutations -s clinvar mc3 esp6500 thousand_genomes
+```
+
+## Publishing PTM mutations and site-specific network
 
 ```bash
 ./manage.py export protein_related --exporters site_specific_network_of_kinases_and_targets
