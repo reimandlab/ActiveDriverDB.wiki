@@ -66,7 +66,7 @@ mv exported/site-specific_network_of_kinases_and_targets.tsv static/exported/
 ./manage.py export protein_related --exporters clinvar_muts_affecting_ptm_sites population_muts_affecting_ptm_sites
 mv exported/*_sites.tsv static/exported/.
 cd static/exported
-zip all.zip *_sites.tsv site-specific_network_of_kinases_and_targets.tsv 
+zip all.zip *_muts_affecting_ptm_sites.tsv site-specific_network_of_kinases_and_targets.tsv 
 zip clinvar_mutations_affecting_ptm_sites.tsv.zip clinvar_mutations_affecting_ptm_sites.tsv
 zip mc3_mutations_affecting_ptm_sites.tsv.zip mc3_mutations_affecting_ptm_sites.tsv
 zip population_mutations_affecting_ptm_sites.tsv.zip population_mutations_affecting_ptm_sites.tsv
