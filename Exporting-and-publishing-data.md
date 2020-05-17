@@ -73,6 +73,12 @@ zip population_mutations_affecting_ptm_sites.tsv.zip population_mutations_affect
 zip site-specific_network_of_kinases_and_targets.tsv.zip site-specific_network_of_kinases_and_targets.tsv
 ```
 
+## Gene name-isoform id mapping
+
+```bash
+./manage.py export protein_related --exporters primary_isoforms
+```
+
 ## PTM-mutations with genomic coordinates:
 
 ```bash
