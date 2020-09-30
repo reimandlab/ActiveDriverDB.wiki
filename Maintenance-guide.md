@@ -46,6 +46,15 @@ Sites and kinases are closely related entities; while reloading all sites, it is
 ./manage.py load protein_related -i calculate_interactors  # needs to be run if kinases are updated
 ./manage.py load protein_related -i precompute_ptm_mutations
 ```
+
+
+When migrating the CMS also remember to copy the static files:
+
+```
+cp -r ActiveDriverDB-2018/website/static/uploaded ActiveDriverDB-2020/website/static/uploaded
+```
+
+
 ## Migration to a new Python3 version
 
 Upgrading Python to a new point release will be required periodically. As the major part of the ADDB are built with Python, this is an important step.
