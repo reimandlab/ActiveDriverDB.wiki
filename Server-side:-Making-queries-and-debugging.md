@@ -16,12 +16,11 @@ Create a new (named) screen session:
 screen -S my_session
 ```
 
-Reconnect to it if needed after connection drops
+Reconnect to it if needed after connection drops:
+
 ```bash
 screen -x my_session
 ```
-
-
 
 
 ### Running shell mode
@@ -36,7 +35,7 @@ cd website
 
 (Optional) if you did not install `ipython3` earlier, use: `pip3 install ipython3`.
 
-Afterwards just type `./manage shell.py` and you are ready to go.
+Afterwards just type `./manage.py shell` and you are ready to go.
 
 All models are accessible under models module namespace. To avoid specifying `models.` namespace prefix before each model usage you may directly import models you want to work with. If not decided yet which model you want to use, you can use Python's syntax: `from models import *` to import everything.
 
