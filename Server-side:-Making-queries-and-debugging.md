@@ -2,18 +2,41 @@
 
 `manage.py` script provides shell mode which is a recommended tool for interactive scripting on the server e.g. for cherry-picking specific information. The shell mode will use `ipython3` if installed. Following steps describe the typical application of this tool with the framework; let's find all proteins associated with acetylation sites:
 
+### Working remotely
+
+Check for already running sessions:
+
+```bash
+screen -ls
+```
+
+Create a new (named) screen session:
+
+```bash
+screen -S my_session
+```
+
+Reconnect to it if needed after connection drops
+```bash
+screen -x my_session
+```
+
+
+
+
 ### Running shell mode
 
 Firstly, you should enable your virtual environment (as it is described in deployment instruction) and enter `website` directory.
 
 ```bash
+# might be `source virtual_environment_3.7.3_v2019/bin/activate`
 source virtual_environment/bin/activate
 cd website
 ```
 
 (Optional) if you did not install `ipython3` earlier, use: `pip3 install ipython3`.
 
-Afterwards just type `./manage shell` and you are ready to go.
+Afterwards just type `./manage shell.py` and you are ready to go.
 
 All models are accessible under models module namespace. To avoid specifying `models.` namespace prefix before each model usage you may directly import models you want to work with. If not decided yet which model you want to use, you can use Python's syntax: `from models import *` to import everything.
 
