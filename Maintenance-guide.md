@@ -24,6 +24,16 @@ If a database schema migration is needed:
 ./manage.py migrate
 ```
 
+Optional: make sure index is created:
+
+```
+./manage shell
+>>> from database import get_engine
+>>> engine = get_engine('bio', app)
+>>> models.bio.diseases.ClinicalDataImportIndex.create(engine)  # should raise exception if already there
+```
+
+
 Then reimport mutations from updated source (e.g. clinvar):
 
 ```bash
