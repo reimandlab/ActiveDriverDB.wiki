@@ -1,1 +1,1 @@
-REST API documentation is moved to: [activedriverdb.org/api/](https://activedriverdb.org/api/)
+REST API documentation moved to: [activedriverdb.org/api/](https://activedriverdb.org/api/)
