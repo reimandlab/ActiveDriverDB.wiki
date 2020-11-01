@@ -125,13 +125,6 @@ pip install -r requirements.txt
 pip install -r tests/requirements.txt
 ```
 
-Patch Celery 4.2 for Python 3.7 (until 4.3 is released, see https://github.com/celery/celery/issues/4500):
-```
-wget https://github.com/ddliu/dockerfiles/raw/master/special/nc/ns/fix.sh
-# ... modify the target in the file and check it's content ...
-bash fix.sh
-```
-
 Run tests:
 ```bash
 ./run_tests.sh
@@ -174,6 +167,12 @@ Restart apache2:
 ```
 sudo /etc/init.d/apache2 restart
 ```
+
+Restart celery:
+```
+sudo /etc/init.d/celeryd restart
+```
+
 
 #### Troubleshooting
 
