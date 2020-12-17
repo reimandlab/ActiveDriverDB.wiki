@@ -61,10 +61,10 @@ Then login to the CMS and add an appropriate link to the "Downloads" page.
 
 ```bash
 ./manage.py export protein_related --exporters site_specific_network_of_kinases_and_targets
-mv exported/site-specific_network_of_kinases_and_targets.tsv static/exported/
+cp exported/site-specific_network_of_kinases_and_targets.tsv static/exported/
 ./manage.py export protein_related --exporters mc3_muts_affecting_ptm_sites pcawg_muts_affecting_ptm_sites
 ./manage.py export protein_related --exporters clinvar_muts_affecting_ptm_sites population_muts_affecting_ptm_sites
-mv exported/*_sites.tsv static/exported/.
+cp exported/*_sites.tsv static/exported/.
 cd static/exported
 zip all.zip *_mutations_affecting_ptm_sites.tsv site-specific_network_of_kinases_and_targets.tsv
 zip clinvar_mutations_affecting_ptm_sites.tsv.zip clinvar_mutations_affecting_ptm_sites.tsv
