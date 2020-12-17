@@ -69,6 +69,7 @@ cd static/exported
 zip all.zip *_mutations_affecting_ptm_sites.tsv site-specific_network_of_kinases_and_targets.tsv
 zip clinvar_mutations_affecting_ptm_sites.tsv.zip clinvar_mutations_affecting_ptm_sites.tsv
 zip mc3_mutations_affecting_ptm_sites.tsv.zip mc3_mutations_affecting_ptm_sites.tsv
+zip pcawg_mutations_affecting_ptm_sites.tsv.zip pcawg_mutations_affecting_ptm_sites.tsv
 zip population_mutations_affecting_ptm_sites.tsv.zip population_mutations_affecting_ptm_sites.tsv
 zip site-specific_network_of_kinases_and_targets.tsv.zip site-specific_network_of_kinases_and_targets.tsv
 ```
