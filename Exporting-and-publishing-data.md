@@ -53,8 +53,8 @@ Then login to the CMS and add an appropriate link to the "Downloads" page.
 
 ```bash
 ./manage.py export protein_related -e sequences_ac disorder_ac sites_ac
-./manage.py export mutations -s clinvar mc3 pcawg esp6500 thousand_genomes --only_primary_isoforms --only_confirmed_mutations
-./manage.py export mutations -s clinvar mc3 pcawg esp6500 thousand_genomes --only_confirmed_mutations
+./manage.py export mutations -s clinvar mc3 pcawg esp6500 thousand_genomes --only_primary_isoforms
+./manage.py export mutations -s clinvar mc3 pcawg esp6500 thousand_genomes
 ```
 
 ## Publishing PTM mutations and site-specific network
