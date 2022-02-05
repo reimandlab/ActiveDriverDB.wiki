@@ -49,6 +49,7 @@ Sites and kinases are closely related entities; while reloading all sites, it is
 ./manage.py remove protein_related --models Site SiteType SiteMotif Kinase KinaseGroup
 ./manage.py load protein_related -i kinase_mappings
 ./manage.py load protein_related -i kinase_classification
+# note: the list below expands with new sites sources added
 ./manage.py load protein_related -i hprd others_uniprot glycosylation_uniprot phospho_site_plus phospho_elm
 ./manage.py load protein_related -i sites_motifs
 ./manage.py load mutations -s mimp
@@ -67,7 +68,7 @@ cp -r ActiveDriverDB-2018/website/static/uploaded ActiveDriverDB-2020/website/st
 
 ## Migration to a new Python3 version
 
-Upgrading Python to a new point release will be required periodically. As the major part of the ADDB are built with Python, this is an important step.
+Upgrading Python to a new point release will be required periodically. As the major parts of the ADDB are built with Python, this is an important step.
 
 #### 1. Python installation
 
